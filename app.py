@@ -12,38 +12,31 @@ st.set_page_config(
 # text rtl and responsive design
 st.markdown("""
     <style>
-    /* 1. تطبيق اتجاه اليمين إلى اليسار بشكل عام */
-    html, body, [data-testid="stAppViewContainer"], [data-testid="stSidebar"], [data-testid="stHeader"] {
-        direction: RTL !important;
-        text-align: right !important;
-    }
-    
-    /* 2. إجبار المحاذاة الافتراضية للنصوص */
+    /* تطبيق اتجاه اليمين على النصوص والعناوين فقط دون تخريب هيكل الصفحة الافتراضي */
     h1, h2, h3, h4, h5, h6, p, span, label, .stMarkdown, .stSelectbox, .stSlider {
         text-align: right !important;
         direction: RTL !important;
     }
-    [data-testid="stMetric"] * {
+    
+    /* ضبط محاذاة محتوى القائمة الجانبية الداخلي فقط */
+    [data-testid="stSidebarUserContent"] * {
         text-align: right !important;
         direction: RTL !important;
-    }
-    .stAlert {
-        direction: RTL !important;
-        text-align: right !important;
     }
 
-    /* 📱 سحر التجاوب التلقائي مع شاشات الجوال (Media Queries) */
+    /* ضبط نصوص بطاقات الأداء الإحصائية (KPIs) */
+    [data-testid="stMetricValue"], [data-testid="stMetricLabel"], [data-testid="stMetricHelpMarkdown"] {
+        text-align: right !important;
+        direction: RTL !important;
+    }
+
+    /* ترويض الخطوط لشاشات الجوال */
     @media (max-width: 768px) {
-        /* تصغير عناوين الصفحة الكبيرة لتناسب الشاشات الصغيرة وتمنع تشوه الأسطر */
         h1 { font-size: 1.6rem !important; }
         h2 { font-size: 1.3rem !important; }
         h3 { font-size: 1.1rem !important; }
-        
-        /* ضبط بطاقات المؤشرات الرقمية (KPIs) لكي لا تتداخل أرقامها في الشاشة العمودية */
         [data-testid="stMetricValue"] { font-size: 1.4rem !important; }
         [data-testid="stMetricLabel"] { font-size: 0.85rem !important; }
-        
-        /* تقليل الحواف الجانبية في الجوال لاستغلال كامل مساحة الشاشة */
         .block-container {
             padding-left: 0.5rem !important;
             padding-right: 0.5rem !important;
